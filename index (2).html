@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b35">
+<title>AMAN DIGITAL INDIA | Useful Links Portal</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f4f6fb;color:#172033;line-height:1.6}
+header{background:linear-gradient(135deg,#101b35,#174b83);color:white;padding:24px 16px}
+.nav{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:800;letter-spacing:.5px}
+.logo span{color:#ffd43b}
+.nav small{color:#dce8ff}
+.hero{max-width:900px;margin:35px auto 10px;text-align:center;padding:0 12px}
+.hero h1{font-size:32px;margin-bottom:10px}
+.hero p{color:#e2eaff}
+.search-area{max-width:720px;margin:24px auto 0;display:flex;gap:8px}
+.search-area input{flex:1;min-width:0;padding:15px;border:0;border-radius:10px;font-size:16px;outline:none}
+.search-area button{padding:12px 20px;border:0;border-radius:10px;background:#ffd43b;color:#172033;font-weight:bold;cursor:pointer}
+main{max-width:1150px;margin:28px auto;padding:0 15px}
+.section-title{font-size:23px;margin:28px 0 15px;color:#14284a}
+.section-subtitle{font-size:13px;color:#68758a;margin-top:-10px;margin-bottom:14px}
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.category{background:white;border:1px solid #e4e9f2;border-radius:12px;padding:16px 10px;text-align:center;cursor:pointer;font-weight:bold;box-shadow:0 3px 12px #1720330a;transition:.2s}
+.category:hover,.category.active{background:#174b83;color:white;transform:translateY(-2px)}
+.category .emoji{display:block;font-size:27px;margin-bottom:6px}
+.filter-row{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.filter-row select{padding:11px;border:1px solid #d5ddeb;border-radius:9px;background:white;font-size:15px;max-width:100%}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:15px}
+.service-card{background:white;border:1px solid #e5eaf2;border-radius:13px;padding:17px;box-shadow:0 3px 12px #1720330a;display:flex;flex-direction:column;position:relative}
+.bank-logo{width:58px;height:58px;object-fit:contain;margin-bottom:10px;border-radius:9px;background:#fff}
+.service-card h3{font-size:18px;color:#173e70;margin-bottom:5px;padding-right:28px}
+.service-card p{font-size:14px;color:#596579;flex:1}
+.service-card .tag{font-size:12px;color:#174b83;background:#eaf2ff;padding:4px 9px;border-radius:20px;display:inline-block;margin:10px 0;width:max-content}
+.service-card a.visit-link{display:block;text-align:center;background:#174b83;color:white;text-decoration:none;padding:10px;border-radius:8px;font-weight:bold;margin-top:8px}
+.service-card a.visit-link:hover{background:#102e55}
+.favorite-btn{position:absolute;right:13px;top:13px;border:1px solid #e5eaf2;background:#fff;border-radius:8px;padding:5px 9px;font-size:20px;cursor:pointer;color:#8993a4}
+.favorite-btn.saved{color:#e7a500;background:#fff8df}
+.empty{text-align:center;background:white;padding:25px;border-radius:12px;color:#667085;grid-column:1/-1}
+.notice{background:#fff8df;border-left:4px solid #f0b900;padding:14px;border-radius:8px;margin:25px 0;font-size:14px}
+.section-heading-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.clear-btn{border:0;background:#eaf2ff;color:#174b83;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:bold}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.tool-card{background:white;border:1px solid #e1e7f0;border-radius:14px;padding:18px;box-shadow:0 3px 12px #1720330a}
+.tool-card h3{color:#174b83;margin-bottom:8px}
+.tool-card p{font-size:14px;color:#667085;margin-bottom:12px}
+.tool-card label{display:block;font-size:14px;font-weight:bold;margin:10px 0 5px}
+.tool-card input{width:100%;padding:10px;border:1px solid #d5ddeb;border-radius:8px;background:white}
+.tool-settings{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tool-btn{width:100%;border:0;background:#174b83;color:white;padding:12px;border-radius:8px;font-weight:bold;margin-top:14px;cursor:pointer}
+.tool-btn:hover{background:#102e55}
+.tool-download{display:none;text-align:center;background:#e9f8ee;color:#16723b;padding:11px;border-radius:8px;margin-top:12px;text-decoration:none;font-weight:bold}
+.tool-status{font-size:13px;color:#174b83;margin-top:10px;overflow-wrap:anywhere}
+footer{background:#101b35;color:#dce8ff;text-align:center;padding:25px 15px;margin-top:40px}
+footer strong{color:#ffd43b}
+footer p{font-size:13px;margin-top:5px}
+@media(max-width:600px){
+.hero h1{font-size:25px}
+.logo{font-size:20px}
+.search-area{flex-direction:column}
+.search-area button{width:100%}
+.tools-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">AMAN <span>DIGITAL INDIA</span></div>
+    <small>आपकी डिजिटल जानकारी, एक ही जगह</small>
+  </div>
+  <div class="hero">
+    <h1>भारत की जरूरी वेबसाइट्स एक ही जगह</h1>
+    <p>सरकारी सेवाएँ, बैंकिंग, शिक्षा, नौकरी, गैस, शॉपिंग और अन्य उपयोगी लिंक खोजें।</p>
+    <div class="search-area">
+      <input id="searchInput" type="search" placeholder="वेबसाइट या सेवा खोजें... जैसे SBI, Aadhaar, नौकरी">
+      <button onclick="searchServices()">Search</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <h2 class="section-title">सभी कैटेगरी</h2>
+  <div class="category-grid" id="categoryGrid">
+    <button class="category active" data-category="All"><span class="emoji">🌐</span>सभी सेवाएँ</button>
+    <button class="category" data-category="सरकारी सेवाएँ"><span class="emoji">🏛️</span>सरकारी सेवाएँ</button>
+    <button class="category" data-category="Documents"><span class="emoji">📄</span>Documents</button>
+    <button class="category" data-category="Gas Connection"><span class="emoji">🔥</span>Gas Connection</button>
+    <button class="category" data-category="Shopping"><span class="emoji">🛍️</span>Shopping</button>
+    <button class="category" data-category="Recharge & Bills"><span class="emoji">📱</span>Recharge & Bills</button>
+    <button class="category" data-category="Banking"><span class="emoji">🏦</span>Banking</button>
+    <button class="category" data-category="Education"><span class="emoji">🎓</span>Education</button>
+    <button class="category" data-category="Jobs & Career"><span class="emoji">💼</span>Jobs & Career</button>
+    <button class="category" data-category="Travel"><span class="emoji">🚆</span>Travel</button>
+    <button class="category" data-category="Health"><span class="emoji">🏥</span>Health</button>
+    <button class="category" data-category="Farmer Services"><span class="emoji">🌾</span>Farmer Services</button>
+    <button class="category" data-category="Cyber Safety"><span class="emoji">🔐</span>Cyber Safety</button>
+  </div>
+
+  <h2 class="section-title">⭐ Popular Websites</h2>
+  <div class="results" id="popularResults"></div>
+
+  <h2 class="section-title">🆕 Recently Added</h2>
+  <div class="results" id="recentAddedResults"></div>
+
+  <div class="section-heading-row">
+    <h2 class="section-title">❤️ My Favorite Websites</h2>
+    <button class="clear-btn" onclick="clearFavorites()">Favorites हटाएँ</button>
+  </div>
+  <div class="results" id="favoriteResults"></div>
+
+  <div class="section-heading-row">
+    <h2 class="section-title">🕘 Recently Viewed</h2>
+    <button class="clear-btn" onclick="clearHistory()">History साफ करें</button>
+  </div>
+  <div class="results" id="historyResults"></div>
+
+  <h2 class="section-title">उपयोगी वेबसाइट्स</h2>
+  <div class="filter-row">
+    <select id="categoryFilter" aria-label="कैटेगरी चुनें">
+      <option value="All">सभी कैटेगरी</option>
+      <option value="सरकारी सेवाएँ">सरकारी सेवाएँ</option>
+      <option value="Documents">Documents</option>
+      <option value="Gas Connection">Gas Connection</option>
+      <option value="Shopping">Shopping</option>
+      <option value="Recharge & Bills">Recharge & Bills</option>
+      <option value="Banking">Banking</option>
+      <option value="Education">Education</option>
+      <option value="Jobs & Career">Jobs & Career</option>
+      <option value="Travel">Travel</option>
+      <option value="Health">Health</option>
+      <option value="Farmer Services">Farmer Services</option>
+      <option value="Cyber Safety">Cyber Safety</option>
+    </select>
+    <button class="category" onclick="resetFilters()">सभी लिंक दिखाएँ</button>
+  </div>
+
+  <div class="results" id="results"></div>
+
+  <h2 class="section-title">🖥️ Cyber Cafe Tools</h2>
+  <p class="section-subtitle">सरकारी फॉर्म, नौकरी आवेदन और ऑनलाइन दस्तावेजों के लिए उपयोगी टूल।</p>
+
+  <div class="tools-grid">
+
+    <div class="tool-card">
+      <h3>📸 Photo Resize for Government Forms</h3>
+      <p>फोटो का Pixel और KB कम करके JPG फाइल बनाएँ।</p>
+
+      <label for="photoFile">अपनी फोटो चुनें</label>
+      <input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp">
+
+      <div class="tool-settings">
+        <div>
+          <label for="photoWidth">Width (Pixel)</label>
+          <input type="number" id="photoWidth" value="200" min="1" max="5000">
+        </div>
+        <div>
+          <label for="photoHeight">Height (Pixel)</label>
+          <input type="number" id="photoHeight" value="230" min="1" max="5000">
+        </div>
+      </div>
+
+      <label for="photoKB">Maximum File Size (KB)</label>
+      <input type="number" id="photoKB" value="50" min="1">
+
+      <button class="tool-btn" onclick="resizeFormImage('photo')">Photo Resize करें</button>
+      <div class="tool-status" id="photoStatus" aria-live="polite"></div>
+      <a class="tool-download" id="photoDownload" download="resized-photo.jpg">Download Photo</a>
+    </div>
+
+    <div class="tool-card">
+      <h3>✍️ Signature Resize</h3>
+      <p>सरकारी आवेदन के लिए हस्ताक्षर की इमेज तैयार करें।</p>
+
+      <label for="signFile">Signature Image चुनें</label>
+      <input type="file" id="signFile" accept="image/jpeg,image/png,image/webp">
+
+      <div class="tool-settings">
+        <div>
+          <label for="signWidth">Width (Pixel)</label>
+          <input type="number" id="signWidth" value="140" min="1" max="5000">
+        </div>
+        <div>
+          <label for="signHeight">Height (Pixel)</label>
+          <input type="number" id="signHeight" value="60" min="1" max="5000">
+        </div>
+      </div>
+
+      <label for="signKB">Maximum File Size (KB)</label>
+      <input type="number" id="signKB" value="20" min="1">
+
+      <button class="tool-btn" onclick="resizeFormImage('sign')">Signature Resize करें</button>
+      <div class="tool-status" id="signStatus" aria-live="polite"></div>
+      <a class="tool-download" id="signDownload" download="resized-signature.jpg">Download Signature</a>
+    </div>
+
+  </div>
+
+  <div class="notice">
+    <strong>फोटो/सिग्नेचर टूल की जानकारी:</strong>
+    फोटो आपके इसी ब्राउज़र में प्रोसेस होती है, किसी सर्वर पर अपलोड नहीं होती।
+    दिए गए Pixel और KB केवल शुरुआती उदाहरण हैं। हर सरकारी फॉर्म की सीमा अलग हो सकती है।
+    फोटो JPG में बदली जाएगी; पारदर्शी PNG का बैकग्राउंड सफेद हो सकता है।
+    डाउनलोड की गई फाइल को अपलोड करने से पहले जाँच लें।
+  </div>
+
+  <div class="notice">
+    <strong>महत्वपूर्ण सूचना:</strong>
+    AMAN DIGITAL INDIA एक स्वतंत्र जानकारी और उपयोगी लिंक डायरेक्टरी है।
+    यह कोई सरकारी वेबसाइट नहीं है। आवेदन, भुगतान या व्यक्तिगत जानकारी देने से पहले
+    संबंधित आधिकारिक वेबसाइट की जाँच करें।
+  </div>
+
+</main>
+
+<footer>
+  <strong>AMAN DIGITAL INDIA</strong>
+  <p>Useful Digital Services for Everyone in India</p>
+  <p>सरकारी और अन्य सेवाओं के आधिकारिक लिंक एक जगह।</p>
+  <p>© 2026 AMAN DIGITAL INDIA. All Rights Reserved.</p>
+</footer>
+
+<script>
+const services = [
+{name:"UMANG",category:"सरकारी सेवाएँ",url:"https://web.umang.gov.in/",description:"कई सरकारी सेवाओं का डिजिटल प्लेटफॉर्म",keywords:"umang सरकारी सेवा government"},
+{name:"National Portal of India",category:"सरकारी सेवाएँ",url:"https://www.india.gov.in/",description:"भारत सरकार की राष्ट्रीय पोर्टल",keywords:"india government भारत सरकार"},
+{name:"myScheme",category:"सरकारी सेवाएँ",url:"https://www.myscheme.gov.in/",description:"सरकारी योजनाओं की जानकारी",keywords:"scheme yojana योजना सरकारी"},
+{name:"MyGov India",category:"सरकारी सेवाएँ",url:"https://www.mygov.in/",description:"सरकारी भागीदारी और अपडेट",keywords:"mygov government"},
+{name:"CPGRAMS",category:"सरकारी सेवाएँ",url:"https://pgportal.gov.in/",description:"सरकारी विभागों में शिकायत दर्ज करें",keywords:"complaint शिकायत pg portal"},
+{name:"DigiLocker",category:"Documents",url:"https://www.digilocker.gov.in/",description:"डिजिटल दस्तावेज सुरक्षित रखें",keywords:"document certificate digilocker"},
+{name:"Aadhaar UIDAI",category:"Documents",url:"https://uidai.gov.in/",description:"आधार से जुड़ी आधिकारिक सेवाएँ",keywords:"aadhaar aadhar आधार uidai"},
+{name:"Income Tax e-Filing",category:"Documents",url:"https://www.incometax.gov.in/",description:"इनकम टैक्स और ITR सेवाएँ",keywords:"income tax itr pan आयकर"},
+{name:"Voters Services",category:"Documents",url:"https://voters.eci.gov.in/",description:"वोटर ID और चुनाव संबंधी सेवाएँ",keywords:"voter id मतदाता चुनाव"},
+{name:"Passport Seva",category:"Documents",url:"https://www.passportindia.gov.in/",description:"पासपोर्ट आवेदन और सेवाएँ",keywords:"passport पासपोर्ट"},
+{name:"Parivahan",category:"Documents",url:"https://parivahan.gov.in/",description:"ड्राइविंग लाइसेंस और वाहन सेवाएँ",keywords:"driving licence dl vehicle rc गाड़ी"},
+{name:"Indane Gas",category:"Gas Connection",url:"https://indane.co.in/",description:"Indane LPG गैस सेवाएँ",keywords:"indane gas cylinder"},
+{name:"Bharatgas",category:"Gas Connection",url:"https://my.ebharatgas.com/",description:"Bharatgas बुकिंग और सेवाएँ",keywords:"bharat gas cylinder"},
+{name:"HP Gas",category:"Gas Connection",url:"https://myhpgas.in/",description:"HP गैस ऑनलाइन सेवाएँ",keywords:"hp gas cylinder"},
+{name:"PM Ujjwala Yojana",category:"Gas Connection",url:"https://www.pmuy.gov.in/",description:"प्रधानमंत्री उज्ज्वला योजना की जानकारी",keywords:"ujjwala yojana gas"},
+{name:"Amazon India",category:"Shopping",url:"https://www.amazon.in/",description:"ऑनलाइन खरीदारी",keywords:"shopping सामान amazon"},
+{name:"Flipkart",category:"Shopping",url:"https://www.flipkart.com/",description:"ऑनलाइन शॉपिंग प्लेटफॉर्म",keywords:"shopping flipkart"},
+{name:"Meesho",category:"Shopping",url:"https://www.meesho.com/",description:"ऑनलाइन शॉपिंग और उत्पाद",keywords:"meesho shopping"},
+{name:"Myntra",category:"Shopping",url:"https://www.myntra.com/",description:"फैशन और कपड़ों की खरीदारी",keywords:"fashion clothes कपड़े"},
+{name:"AJIO",category:"Shopping",url:"https://www.ajio.com/",description:"फैशन और लाइफस्टाइल शॉपिंग",keywords:"ajio fashion"},
+{name:"BSES Delhi",category:"Recharge & Bills",url:"https://www.bsesdelhi.com/",description:"दिल्ली बिजली बिल और सेवाएँ",keywords:"electricity bill बिजली"},
+{name:"Paytm",category:"Recharge & Bills",url:"https://paytm.com/",description:"रिचार्ज और बिल भुगतान",keywords:"paytm recharge bill"},
+{name:"PhonePe",category:"Recharge & Bills",url:"https://www.phonepe.com/",description:"डिजिटल पेमेंट और रिचार्ज",keywords:"phonepe payment upi"},
+{name:"Google Pay",category:"Recharge & Bills",url:"https://pay.google.com/",description:"डिजिटल पेमेंट सेवाएँ",keywords:"google pay gpay upi"},
+{name:"NPCI",category:"Recharge & Bills",url:"https://www.npci.org.in/",description:"UPI और डिजिटल पेमेंट नेटवर्क",keywords:"npci upi payment"},
+
+{name:"State Bank of India (SBI)",category:"Banking",url:"https://sbi.bank.in/",description:"SBI की आधिकारिक बैंकिंग वेबसाइट",keywords:"sbi state bank of india बैंक",logo:"https://www.google.com/s2/favicons?domain=sbi.bank.in&sz=128"},
+{name:"HDFC Bank",category:"Banking",url:"https://www.hdfcbank.com/",description:"HDFC बैंक की आधिकारिक वेबसाइट",keywords:"hdfc bank बैंक",logo:"https://www.google.com/s2/favicons?domain=hdfcbank.com&sz=128"},
+{name:"Indian Overseas Bank (IOB)",category:"Banking",url:"https://www.iob.bank.in/",description:"Indian Overseas Bank की आधिकारिक वेबसाइट",keywords:"iob indian overseas bank बैंक",logo:"https://www.google.com/s2/favicons?domain=iob.bank.in&sz=128"},
+{name:"Reserve Bank of India (RBI)",category:"Banking",url:"https://www.rbi.org.in/",description:"भारतीय रिजर्व बैंक की वेबसाइट",keywords:"rbi reserve bank india",logo:"https://www.google.com/s2/favicons?domain=rbi.org.in&sz=128"},
+
+{name:"EPFO",category:"Jobs & Career",url:"https://www.epfindia.gov.in/",description:"PF और कर्मचारी भविष्य निधि सेवाएँ",keywords:"epfo pf pension नौकरी"},
+{name:"National Career Service",category:"Jobs & Career",url:"https://www.ncs.gov.in/",description:"नौकरी और रोजगार सेवाएँ",keywords:"job rojgar employment नौकरी"},
+{name:"SSC",category:"Jobs & Career",url:"https://ssc.gov.in/",description:"SSC भर्ती और परीक्षा जानकारी",keywords:"ssc recruitment नौकरी"},
+{name:"UPSC",category:"Jobs & Career",url:"https://upsc.gov.in/",description:"UPSC परीक्षा और भर्ती जानकारी",keywords:"upsc civil services"},
+{name:"NTA",category:"Education",url:"https://nta.ac.in/",description:"राष्ट्रीय परीक्षा एजेंसी",keywords:"nta exam परीक्षा"},
+{name:"National Scholarship Portal",category:"Education",url:"https://scholarships.gov.in/",description:"छात्रवृत्ति आवेदन और जानकारी",keywords:"scholarship छात्रवृत्ति"},
+{name:"IRCTC",category:"Travel",url:"https://www.irctc.co.in/",description:"रेलवे टिकट बुकिंग",keywords:"train ticket railway रेल"},
+{name:"Indian Railways",category:"Travel",url:"https://indianrailways.gov.in/",description:"भारतीय रेलवे की आधिकारिक वेबसाइट",keywords:"railway train रेल"},
+{name:"RedBus",category:"Travel",url:"https://www.redbus.in/",description:"बस टिकट बुकिंग",keywords:"bus ticket यात्रा"},
+{name:"ABHA Health ID",category:"Health",url:"https://abha.abdm.gov.in/",description:"आयुष्मान भारत हेल्थ अकाउंट",keywords:"abha health आयुष्मान"},
+{name:"eSanjeevani",category:"Health",url:"https://esanjeevani.mohfw.gov.in/",description:"ऑनलाइन स्वास्थ्य परामर्श",keywords:"doctor online health डॉक्टर"},
+{name:"PM-KISAN",category:"Farmer Services",url:"https://pmkisan.gov.in/",description:"किसान सम्मान निधि योजना",keywords:"farmer kisan किसान"},
+{name:"Cyber Crime Portal",category:"Cyber Safety",url:"https://cybercrime.gov.in/",description:"साइबर अपराध की शिकायत दर्ज करें",keywords:"cyber crime online fraud ठगी"},
+{name:"National Consumer Helpline",category:"Cyber Safety",url:"https://consumerhelpline.gov.in/",description:"उपभोक्ता शिकायत और सहायता",keywords:"consumer complaint ग्राहक शिकायत"}
+];
+
+let selectedCategory = "All";
+
+function readStorage(key){
+  try{return JSON.parse(localStorage.getItem(key)) || [];}
+  catch(error){return [];}
+}
+
+function saveStorage(key,value){
+  try{localStorage.setItem(key,JSON.stringify(value));}
+  catch(error){console.warn("Browser storage unavailable",error);}
+}
+
+function getService(name){
+  return services.find(service => service.name === name);
+}
+
+function makeCard(service){
+  const isFavorite = readStorage("amanFavorites").includes(service.name);
+  const safeName = JSON.stringify(service.name);
+
+  return `
+    <div class="service-card">
+      ${service.logo ? `<img class="bank-logo" src="${service.logo}" alt="${service.name} Logo" onerror="this.style.display='none'">` : ""}
+      <button class="favorite-btn ${isFavorite ? "saved" : ""}" onclick='toggleFavorite(${safeName})' aria-label="Favorite">
+        ${isFavorite ? "★" : "☆"}
+      </button>
+      <h3>${service.name}</h3>
+      <p>${service.description}</p>
+      <span class="tag">${service.category}</span>
+      <a class="visit-link" href="${service.url}" target="_blank" rel="noopener noreferrer" onclick='recordVisit(${safeName})'>वेबसाइट खोलें ↗</a>
+    </div>`;
+}
+
+function showCards(elementId,list,message){
+  const element=document.getElementById(elementId);
+  if(!list.length){
+    element.innerHTML=`<div class="empty">${message}</div>`;
+    return;
+  }
+  element.innerHTML=list.map(makeCard).join("");
+}
+
+function renderExtraSections(){
+  const popularNames=[
+    "UMANG",
+    "DigiLocker",
+    "Aadhaar UIDAI",
+    "State Bank of India (SBI)",
+    "Indian Overseas Bank (IOB)",
+    "IRCTC",
+    "Amazon India",
+    "National Career Service"
+  ];
+
+  showCards("popularResults",popularNames.map(getService).filter(Boolean),"अभी कोई Popular Website उपलब्ध नहीं है।");
+  showCards("recentAddedResults",services.slice(-6).reverse(),"अभी कोई नई वेबसाइट नहीं है।");
+  showCards("favoriteResults",readStorage("amanFavorites").map(getService).filter(Boolean),"अभी आपने कोई वेबसाइट Favorite नहीं की है।");
+  showCards("historyResults",readStorage("amanHistory").map(getService).filter(Boolean),"आपने अभी तक कोई वेबसाइट नहीं खोली है।");
+}
+
+function renderServices(){
+  const query=document.getElementById("searchInput").value.toLowerCase().trim();
+  const filter=document.getElementById("categoryFilter").value;
+  const activeCategory=selectedCategory !== "All" ? selectedCategory : filter;
+
+  const filtered=services.filter(service=>{
+    const matchesCategory=activeCategory === "All" || service.category === activeCategory;
+    const searchable=(service.name+" "+service.category+" "+service.description+" "+service.keywords).toLowerCase();
+    return matchesCategory && searchable.includes(query);
+  });
+
+  showCards("results",filtered,"कोई सेवा नहीं मिली। दूसरा शब्द खोजकर देखें।");
+}
+
+function toggleFavorite(name){
+  let favorites=readStorage("amanFavorites");
+  favorites=favorites.includes(name) ? favorites.filter(item=>item!==name) : [name,...favorites];
+  saveStorage("amanFavorites",favorites);
+  renderExtraSections();
+  renderServices();
+}
+
+function recordVisit(name){
+  let history=readStorage("amanHistory");
+  history=[name,...history.filter(item=>item!==name)].slice(0,15);
+  saveStorage("amanHistory",history);
+  renderExtraSections();
+}
+
+function clearFavorites(){
+  if(confirm("क्या आप अपने सभी Favorite Links हटाना चाहते हैं?")){
+    saveStorage("amanFavorites",[]);
+    renderExtraSections();
+    renderServices();
+  }
+}
+
+function clearHistory(){
+  if(confirm("क्या आप अपनी पूरी History साफ करना चाहते हैं?")){
+    saveStorage("amanHistory",[]);
+    renderExtraSections();
+  }
+}
+
+function searchServices(){
+  selectedCategory = "All";
+  document.querySelectorAll(".category").forEach(btn => btn.classList.remove("active"));
+  document.querySelector('[data-category="All"]').classList.add("active");
+  document.getElementById("categoryFilter").value = "All";
+  renderServices();
+}
+
+function resetFilters(){
+  selectedCategory = "All";
+  document.getElementById("searchInput").value = "";
+  document.getElementById("categoryFilter").value = "All";
+  document.querySelectorAll(".category").forEach(btn => btn.classList.remove("active"));
+  document.querySelector('[data-category="All"]').classList.add("active");
+  renderServices();
+}
+
+document.querySelectorAll("#categoryGrid .category").forEach(button => {
+  button.addEventListener("click", () => {
+    selectedCategory = button.dataset.category;
+    document.getElementById("categoryFilter").value = selectedCategory;
+    document.querySelectorAll("#categoryGrid .category").forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
+    renderServices();
+  });
+});
+
+document.getElementById("categoryFilter").addEventListener("change", event => {
+  selectedCategory = event.target.value;
+  document.querySelectorAll("#categoryGrid .category").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.category === selectedCategory);
+  });
+  renderServices();
+});
+
+document.getElementById("searchInput").addEventListener("input", renderServices);
+
+async function resizeFormImage(type){
+  const file=document.getElementById(type+"File").files[0];
+  const width=Number(document.getElementById(type+"Width").value);
+  const height=Number(document.getElementById(type+"Height").value);
+  const maxKB=Number(document.getElementById(type+"KB").value);
+
+  const status=document.getElementById(type+"Status");
+  const download=document.getElementById(type+"Download");
+  download.style.display="none";
+
+  if(!file){
+    status.textContent="पहले Image चुनें।";
+    return;
+  }
+
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+    status.textContent="कृपया JPG, PNG या WebP Image चुनें।";
+    return;
+  }
+
+  if(!Number.isInteger(width)||!Number.isInteger(height)||
+     width<1||height<1||width>5000||height>5000||
+     !Number.isFinite(maxKB)||maxKB<=0){
+    status.textContent="सही Pixel और KB की वैल्यू डालें।";
+    return;
+  }
+
+  if(file.size>20*1024*1024){
+    status.textContent="कृपया 20 MB से छोटी Image चुनें।";
+    return;
+  }
+
+  status.textContent="Image तैयार हो रही है...";
+  let imageURL;
+
+  try{
+    imageURL=URL.createObjectURL(file);
+    const image=new Image();
+
+    await new Promise((resolve,reject)=>{
+      image.onload=resolve;
+      image.onerror=()=>reject(new Error("Image load failed"));
+      image.src=imageURL;
+    });
+
+    const canvas=document.createElement("canvas");
+    canvas.width=width;
+    canvas.height=height;
+
+    const ctx=canvas.getContext("2d");
+    if(!ctx)throw new Error("Canvas unavailable");
+
+    // Image ko distort kiye bina box ke andar fit karta hai.
+    const scale=Math.min(width/image.width,height/image.height);
+    const drawWidth=image.width*scale;
+    const drawHeight=image.height*scale;
+
+    ctx.fillStyle="#ffffff";
+    ctx.fillRect(0,0,width,height);
+    ctx.drawImage(
+      image,
+      (width-drawWidth)/2,
+      (height-drawHeight)/2,
+      drawWidth,
+      drawHeight
+    );
+
+    const targetBytes=maxKB*1024;
+    let outputBlob=null;
+
+    for(let quality=0.92;quality>=0.18;quality-=0.06){
+      outputBlob=await new Promise(resolve=>{
+        canvas.toBlob(resolve,"image/jpeg",quality);
+      });
+
+      if(!outputBlob)throw new Error("Conversion failed");
+      if(outputBlob.size<=targetBytes)break;
+    }
+
+    if(!outputBlob||outputBlob.size>targetBytes){
+      status.textContent="इस Pixel में चुनी गई KB सीमा पूरी नहीं हुई। कम Pixel या अधिक KB सीमा आजमाएँ।";
+      return;
+    }
+
+    if(download.dataset.objectUrl){
+      URL.revokeObjectURL(download.dataset.objectUrl);
+    }
+
+    const outputURL=URL.createObjectURL(outputBlob);
+    download.href=outputURL;
+    download.dataset.objectUrl=outputURL;
+    download.download=type==="photo"?"resized-photo.jpg":"resized-signature.jpg";
+    download.style.display="block";
+
+    status.textContent=`सफल! ${width} × ${height} Pixel | ${(outputBlob.size/1024).toFixed(2)} KB`;
+
+  }catch(error){
+    status.textContent="Image तैयार नहीं हो सकी। दूसरी Image आजमाएँ।";
+  }finally{
+    if(imageURL)URL.revokeObjectURL(imageURL);
+  }
+}
+
+renderServices();
+renderExtraSections();
+</script>
+
+</body>
+</html>
