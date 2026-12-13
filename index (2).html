@@ -103,24 +103,6 @@ footer p{font-size:13px;margin-top:5px}
     <button class="category" data-category="Cyber Safety"><span class="emoji">🔐</span>Cyber Safety</button>
   </div>
 
-  <h2 class="section-title">⭐ Popular Websites</h2>
-  <div class="results" id="popularResults"></div>
-
-  <h2 class="section-title">🆕 Recently Added</h2>
-  <div class="results" id="recentAddedResults"></div>
-
-  <div class="section-heading-row">
-    <h2 class="section-title">❤️ My Favorite Websites</h2>
-    <button class="clear-btn" onclick="clearFavorites()">Favorites हटाएँ</button>
-  </div>
-  <div class="results" id="favoriteResults"></div>
-
-  <div class="section-heading-row">
-    <h2 class="section-title">🕘 Recently Viewed</h2>
-    <button class="clear-btn" onclick="clearHistory()">History साफ करें</button>
-  </div>
-  <div class="results" id="historyResults"></div>
-
   <h2 class="section-title">उपयोगी वेबसाइट्स</h2>
   <div class="filter-row">
     <select id="categoryFilter" aria-label="कैटेगरी चुनें">
@@ -138,7 +120,8 @@ footer p{font-size:13px;margin-top:5px}
       <option value="Farmer Services">Farmer Services</option>
       <option value="Cyber Safety">Cyber Safety</option>
     </select>
-    <button class="category" onclick="resetFilters()">सभी लिंक दिखाएँ</button>
+    <select id="statusFilter" aria-label="लिंक की सूची चुनें"><option value="All">सभी वेबसाइट</option><option value="Favorites">मेरे Favorite</option><option value="History">Recently Viewed</option></select>
+<button class="category" onclick="resetFilters()">सभी लिंक दिखाएँ</button>
   </div>
 
   <div class="results" id="results"></div>
@@ -287,6 +270,41 @@ function saveStorage(key,value){
   catch(error){console.warn("Browser storage unavailable",error);}
 }
 
+function canonicalWebsiteKey(rawUrl){
+  try{
+    const parsed = new URL(rawUrl);
+    const host = parsed.hostname.toLowerCase().replace(/^www\\./, "");
+    const path = parsed.pathname.replace(/\\/+$/, "") || "/";
+    return host + path.toLowerCase();
+  }catch(error){
+    return String(rawUrl).trim().toLowerCase().replace(/^https?:\\/\\//, "").replace(/^www\\./, "").split(/[?#]/)[0].replace(/\\/+$/, "");
+  }
+}
+
+function normalizeWebsiteName(name){
+  return String(name || "")
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[^\\p{L}\\p{N}]/gu, "");
+}
+
+function getUniqueServices(list){
+  const seenNames = new Set();
+  const seenUrls = new Set();
+
+  return list.filter(service => {
+    const nameKey = normalizeWebsiteName(service.name);
+    const urlKey = canonicalWebsiteKey(service.url);
+
+    // नाम एक जैसा हो या वेबसाइट URL एक जैसा हो, तो दूसरी कॉपी न दिखाएँ।
+    if(seenNames.has(nameKey) || seenUrls.has(urlKey)) return false;
+
+    seenNames.add(nameKey);
+    seenUrls.add(urlKey);
+    return true;
+  });
+}
+
 function getService(name){
   return services.find(service => service.name === name);
 }
@@ -298,230 +316,4 @@ function makeCard(service){
   return `
     <div class="service-card">
       ${service.logo ? `<img class="bank-logo" src="${service.logo}" alt="${service.name} Logo" onerror="this.style.display='none'">` : ""}
-      <button class="favorite-btn ${isFavorite ? "saved" : ""}" onclick='toggleFavorite(${safeName})' aria-label="Favorite">
-        ${isFavorite ? "★" : "☆"}
-      </button>
-      <h3>${service.name}</h3>
-      <p>${service.description}</p>
-      <span class="tag">${service.category}</span>
-      <a class="visit-link" href="${service.url}" target="_blank" rel="noopener noreferrer" onclick='recordVisit(${safeName})'>वेबसाइट खोलें ↗</a>
-    </div>`;
-}
-
-function showCards(elementId,list,message){
-  const element=document.getElementById(elementId);
-  if(!list.length){
-    element.innerHTML=`<div class="empty">${message}</div>`;
-    return;
-  }
-  element.innerHTML=list.map(makeCard).join("");
-}
-
-function renderExtraSections(){
-  const popularNames=[
-    "UMANG",
-    "DigiLocker",
-    "Aadhaar UIDAI",
-    "State Bank of India (SBI)",
-    "Indian Overseas Bank (IOB)",
-    "IRCTC",
-    "Amazon India",
-    "National Career Service"
-  ];
-
-  showCards("popularResults",popularNames.map(getService).filter(Boolean),"अभी कोई Popular Website उपलब्ध नहीं है।");
-  showCards("recentAddedResults",services.slice(-6).reverse(),"अभी कोई नई वेबसाइट नहीं है।");
-  showCards("favoriteResults",readStorage("amanFavorites").map(getService).filter(Boolean),"अभी आपने कोई वेबसाइट Favorite नहीं की है।");
-  showCards("historyResults",readStorage("amanHistory").map(getService).filter(Boolean),"आपने अभी तक कोई वेबसाइट नहीं खोली है।");
-}
-
-function renderServices(){
-  const query=document.getElementById("searchInput").value.toLowerCase().trim();
-  const filter=document.getElementById("categoryFilter").value;
-  const activeCategory=selectedCategory !== "All" ? selectedCategory : filter;
-
-  const filtered=services.filter(service=>{
-    const matchesCategory=activeCategory === "All" || service.category === activeCategory;
-    const searchable=(service.name+" "+service.category+" "+service.description+" "+service.keywords).toLowerCase();
-    return matchesCategory && searchable.includes(query);
-  });
-
-  showCards("results",filtered,"कोई सेवा नहीं मिली। दूसरा शब्द खोजकर देखें।");
-}
-
-function toggleFavorite(name){
-  let favorites=readStorage("amanFavorites");
-  favorites=favorites.includes(name) ? favorites.filter(item=>item!==name) : [name,...favorites];
-  saveStorage("amanFavorites",favorites);
-  renderExtraSections();
-  renderServices();
-}
-
-function recordVisit(name){
-  let history=readStorage("amanHistory");
-  history=[name,...history.filter(item=>item!==name)].slice(0,15);
-  saveStorage("amanHistory",history);
-  renderExtraSections();
-}
-
-function clearFavorites(){
-  if(confirm("क्या आप अपने सभी Favorite Links हटाना चाहते हैं?")){
-    saveStorage("amanFavorites",[]);
-    renderExtraSections();
-    renderServices();
-  }
-}
-
-function clearHistory(){
-  if(confirm("क्या आप अपनी पूरी History साफ करना चाहते हैं?")){
-    saveStorage("amanHistory",[]);
-    renderExtraSections();
-  }
-}
-
-function searchServices(){
-  selectedCategory = "All";
-  document.querySelectorAll(".category").forEach(btn => btn.classList.remove("active"));
-  document.querySelector('[data-category="All"]').classList.add("active");
-  document.getElementById("categoryFilter").value = "All";
-  renderServices();
-}
-
-function resetFilters(){
-  selectedCategory = "All";
-  document.getElementById("searchInput").value = "";
-  document.getElementById("categoryFilter").value = "All";
-  document.querySelectorAll(".category").forEach(btn => btn.classList.remove("active"));
-  document.querySelector('[data-category="All"]').classList.add("active");
-  renderServices();
-}
-
-document.querySelectorAll("#categoryGrid .category").forEach(button => {
-  button.addEventListener("click", () => {
-    selectedCategory = button.dataset.category;
-    document.getElementById("categoryFilter").value = selectedCategory;
-    document.querySelectorAll("#categoryGrid .category").forEach(btn => btn.classList.remove("active"));
-    button.classList.add("active");
-    renderServices();
-  });
-});
-
-document.getElementById("categoryFilter").addEventListener("change", event => {
-  selectedCategory = event.target.value;
-  document.querySelectorAll("#categoryGrid .category").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.category === selectedCategory);
-  });
-  renderServices();
-});
-
-document.getElementById("searchInput").addEventListener("input", renderServices);
-
-async function resizeFormImage(type){
-  const file=document.getElementById(type+"File").files[0];
-  const width=Number(document.getElementById(type+"Width").value);
-  const height=Number(document.getElementById(type+"Height").value);
-  const maxKB=Number(document.getElementById(type+"KB").value);
-
-  const status=document.getElementById(type+"Status");
-  const download=document.getElementById(type+"Download");
-  download.style.display="none";
-
-  if(!file){
-    status.textContent="पहले Image चुनें।";
-    return;
-  }
-
-  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-    status.textContent="कृपया JPG, PNG या WebP Image चुनें।";
-    return;
-  }
-
-  if(!Number.isInteger(width)||!Number.isInteger(height)||
-     width<1||height<1||width>5000||height>5000||
-     !Number.isFinite(maxKB)||maxKB<=0){
-    status.textContent="सही Pixel और KB की वैल्यू डालें।";
-    return;
-  }
-
-  if(file.size>20*1024*1024){
-    status.textContent="कृपया 20 MB से छोटी Image चुनें।";
-    return;
-  }
-
-  status.textContent="Image तैयार हो रही है...";
-  let imageURL;
-
-  try{
-    imageURL=URL.createObjectURL(file);
-    const image=new Image();
-
-    await new Promise((resolve,reject)=>{
-      image.onload=resolve;
-      image.onerror=()=>reject(new Error("Image load failed"));
-      image.src=imageURL;
-    });
-
-    const canvas=document.createElement("canvas");
-    canvas.width=width;
-    canvas.height=height;
-
-    const ctx=canvas.getContext("2d");
-    if(!ctx)throw new Error("Canvas unavailable");
-
-    // Image ko distort kiye bina box ke andar fit karta hai.
-    const scale=Math.min(width/image.width,height/image.height);
-    const drawWidth=image.width*scale;
-    const drawHeight=image.height*scale;
-
-    ctx.fillStyle="#ffffff";
-    ctx.fillRect(0,0,width,height);
-    ctx.drawImage(
-      image,
-      (width-drawWidth)/2,
-      (height-drawHeight)/2,
-      drawWidth,
-      drawHeight
-    );
-
-    const targetBytes=maxKB*1024;
-    let outputBlob=null;
-
-    for(let quality=0.92;quality>=0.18;quality-=0.06){
-      outputBlob=await new Promise(resolve=>{
-        canvas.toBlob(resolve,"image/jpeg",quality);
-      });
-
-      if(!outputBlob)throw new Error("Conversion failed");
-      if(outputBlob.size<=targetBytes)break;
-    }
-
-    if(!outputBlob||outputBlob.size>targetBytes){
-      status.textContent="इस Pixel में चुनी गई KB सीमा पूरी नहीं हुई। कम Pixel या अधिक KB सीमा आजमाएँ।";
-      return;
-    }
-
-    if(download.dataset.objectUrl){
-      URL.revokeObjectURL(download.dataset.objectUrl);
-    }
-
-    const outputURL=URL.createObjectURL(outputBlob);
-    download.href=outputURL;
-    download.dataset.objectUrl=outputURL;
-    download.download=type==="photo"?"resized-photo.jpg":"resized-signature.jpg";
-    download.style.display="block";
-
-    status.textContent=`सफल! ${width} × ${height} Pixel | ${(outputBlob.size/1024).toFixed(2)} KB`;
-
-  }catch(error){
-    status.textContent="Image तैयार नहीं हो सकी। दूसरी Image आजमाएँ।";
-  }finally{
-    if(imageURL)URL.revokeObjectURL(imageURL);
-  }
-}
-
-renderServices();
-renderExtraSections();
-</script>
-
-</body>
-</html>
+      <button class="favorite-btn ${isFavorite ? "saved" : ""}" onclick='toggleFavorite(${safeName})' aria-label="
